@@ -18,9 +18,11 @@ function obtenerElementos() {
             errorTitulo: document.getElementById('error-titulo'),
             errorDescripcion: document.getElementById('error-descripcion'),
             errorUsuario: document.getElementById('error-usuario'),
+            errorUsuarioBusqueda: document.getElementById('error-usuario-busqueda'),
             taskTitle: document.getElementById('titulo'),
             taskDescription: document.getElementById('descripcion'),
             userSelect: document.getElementById('user-id'),
+            userSelectExternal: document.getElementById('user-select'),
             taskForm: document.getElementById('task-form'),
             deleteModal: document.getElementById('delete-modal')
         };
@@ -85,6 +87,9 @@ export function limpiarMensajes() {
     if (elementos.errorUsuario) {
         elementos.errorUsuario.textContent = '';
     }
+    if (elementos.errorUsuarioBusqueda) {
+        elementos.errorUsuarioBusqueda.textContent = '';
+    }
     
     // Quitar clases de error de los campos
     if (elementos.taskTitle) {
@@ -95,6 +100,9 @@ export function limpiarMensajes() {
     }
     if (elementos.userSelect) {
         elementos.userSelect.classList.remove('error');
+    }
+    if (elementos.userSelectExternal) {
+        elementos.userSelectExternal.classList.remove('error');
     }
 }
 
@@ -112,6 +120,26 @@ export function mostrarError(message) {
     
     if (elementos.successMessage) {
         elementos.successMessage.style.display = 'none';
+    }
+}
+
+/**
+ * Muestra un mensaje de error en el área de búsqueda de usuario
+ * @param {string} message - Mensaje de error a mostrar
+ */
+export function mostrarErrorBusqueda(message) {
+    const elementos = obtenerElementos();
+    
+    if (elementos.errorUsuarioBusqueda) {
+        elementos.errorUsuarioBusqueda.textContent = message;
+    }
+    
+    if (elementos.userSelectExternal) {
+        elementos.userSelectExternal.classList.add('error');
+    }
+    
+    if (elementos.globalError) {
+        elementos.globalError.style.display = 'none';
     }
 }
 

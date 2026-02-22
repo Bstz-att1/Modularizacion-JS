@@ -15,6 +15,7 @@ import {
 import { 
     renderizarTareas, 
     mostrarError, 
+    mostrarErrorBusqueda,
     mostrarExito, 
     limpiarMensajes, 
     mostrarErroresCampos,
@@ -67,7 +68,7 @@ async function cargarTareasPorUsuario() {
     const usuarioSeleccionado = userSelect.value;
     
     if (!usuarioSeleccionado) {
-        mostrarError('Por favor, ingrese un ID de usuario.');
+        mostrarErrorBusqueda('Por favor, ingrese un ID de usuario.');
         return;
     }
     
@@ -80,7 +81,7 @@ async function cargarTareasPorUsuario() {
 
     } catch (error) {
         console.error(error);
-        mostrarError("Error al mostrar tareas.");
+        mostrarErrorBusqueda("Error al mostrar tareas. Verifique el usuario o la conexión.");
     }
 }
 
